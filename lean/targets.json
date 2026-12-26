@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261226-065149-A9D5-BhattEightLaterClusterThirty",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "ac209c7b205e85f237d7ab1d3af21ad6e927fa6eddaed0c9c0f68f90d52b2053",
+      "source": {
+        "revision": "f1311f6718caf78912a306dd32e09df1b2e4677f",
+        "path": "README.md",
+        "sha256": "57eb77b5aa1b8849e791cfc5e3571ab44d7d26f1adb3f6f4e044d8634ccd0c7b",
+        "authors": [
+          "Jwalin Bhatt"
+        ],
+        "locator": "Jwalin Bhatt, OEIS A399819, revision thirty four, lines five and six, the first sentence of the comment asking whether a later cluster can match the first.",
+        "prior_credit": "Jwalin Bhatt posed the question and separately noted a prediction from the prime tuples conjecture. The conditional result was formalized by marcusbuffett."
+      },
+      "reading": {
+        "en": {
+          "statement": "List all primes in increasing order. For a positive integer $d$, split the list precisely where two consecutive primes differ by more than $d$. Call each maximal block a cluster, and count its length in primes. Number the clusters starting at $1$.\n\nTake $d=8$. The first cluster has $30$ primes, from $2$ through $113$. Does there exist a cluster after the first that contains at least $30$ primes?",
+          "title": "Can a later cluster contain thirty primes or more with gaps at most eight",
+          "value": "A single later tie suffices. The question distinguishes an actual run of primes from an admissible pattern of offsets."
+        },
+        "zh": {
+          "statement": "把所有素数从小到大排列。给定正整数 $d$，恰在相邻素数之差严格大于 $d$ 的地方断开。所得每个极大连续段称为一簇，长度为其中的素数个数。各簇从 $1$ 开始编号。\n\n取 $d=8$。第一簇从 $2$ 到 $113$，共有 $30$ 个素数。此后是否还存在至少含 $30$ 个素数的一簇？",
+          "title": "相邻素数间隔不超过八时后续素数簇能否含有至少三十个素数",
+          "value": "找到一簇追平首簇就够了。问题要求实际出现这样的素数簇，只有满足局部条件的偏移量模式还不够。"
+        }
+      }
+    }
+  }
 }
