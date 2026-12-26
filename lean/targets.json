@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "ac209c7b205e85f237d7ab1d3af21ad6e927fa6eddaed0c9c0f68f90d52b2053",
-      "source": {
-        "revision": "f1311f6718caf78912a306dd32e09df1b2e4677f",
-        "path": "README.md",
-        "sha256": "57eb77b5aa1b8849e791cfc5e3571ab44d7d26f1adb3f6f4e044d8634ccd0c7b",
-        "authors": [
-          "Jwalin Bhatt"
-        ],
-        "locator": "Jwalin Bhatt, OEIS A399819, revision thirty four, lines five and six, the first sentence of the comment asking whether a later cluster can match the first.",
-        "prior_credit": "Jwalin Bhatt posed the question and separately noted a prediction from the prime tuples conjecture. The conditional result was formalized by marcusbuffett."
-      },
       "reading": {
         "en": {
           "statement": "List all primes in increasing order. For a positive integer $d$, split the list precisely where two consecutive primes differ by more than $d$. Call each maximal block a cluster, and count its length in primes. Number the clusters starting at $1$.\n\nTake $d=8$. The first cluster has $30$ primes, from $2$ through $113$. Does there exist a cluster after the first that contains at least $30$ primes?",
@@ -35,7 +23,43 @@
           "title": "相邻素数间隔不超过八时后续素数簇能否含有至少三十个素数",
           "value": "找到一簇追平首簇就够了。问题要求实际出现这样的素数簇，只有满足局部条件的偏移量模式还不够。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "A tie counts. No finite search limit is imposed and no claim of infinitely many such clusters is required.",
+        "correspondence": {
+          "conclusion": "A maximal cluster starting later than the first has at least thirty primes.",
+          "correspondence": "A positive starting index and the left boundary condition exclude the first cluster and all of its proper suffixes. The internal condition permits equality with eight. The right boundary prevents stopping inside a cluster. The inclusive comparison tests the number of primes.",
+          "definitions": "All primes in increasing order, indexed from zero. A cluster is a nonempty run of consecutive primes, with every gap at most eight, bounded on each side by a larger gap or by the start of the list.",
+          "hypotheses": "All later clusters at gap limit eight without any prime tuples hypothesis.",
+          "reviewer": "site-review-y8MbBwC2LRr4MVRM02V4JGufPT7gvh1ditRdeJl8xIw",
+          "scope": "A tie counts. No finite search limit is imposed and no claim of infinitely many such clusters is required.",
+          "source_statement": "List all primes in increasing order. For a positive integer $d$, split the list precisely where two consecutive primes differ by more than $d$. Call each maximal block a cluster, and count its length in primes. Number the clusters starting at $1$.\n\nTake $d=8$. The first cluster has $30$ primes, from $2$ through $113$. Does there exist a cluster after the first that contains at least $30$ primes?"
+        },
+        "dependencies": "Mathlib natural primes, increasing prime enumeration, finite sums, list indexing and order.",
+        "domains": "All primes in increasing order, indexed from zero. A cluster is a nonempty run of consecutive primes, with every gap at most eight, bounded on each side by a larger gap or by the start of the list.",
+        "evidence": {
+          "audit_sha256": "5dd9ba3778b9df7c5f7ac8f2f5c28fa1427ae89753f39e57d9975b92ad1c9651",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f99f63f37d9ab0a40fe8a0c8672739fe85682f2e380e48125f0b0969633f9838"
+        },
+        "nonvacuity": "The first cluster contains thirty primes. The prime two hundred and eleven is isolated by gaps of twelve on both sides.",
+        "preparer": "site-publication-f1311f6718caf78912a306dd32e09df1b2e4677f",
+        "reviewer": "site-review-y8MbBwC2LRr4MVRM02V4JGufPT7gvh1ditRdeJl8xIw",
+        "source_sha256": "57eb77b5aa1b8849e791cfc5e3571ab44d7d26f1adb3f6f4e044d8634ccd0c7b",
+        "target_digest": "ac209c7b205e85f237d7ab1d3af21ad6e927fa6eddaed0c9c0f68f90d52b2053"
+      },
+      "source": {
+        "authors": [
+          "Jwalin Bhatt"
+        ],
+        "locator": "Jwalin Bhatt, OEIS A399819, revision thirty four, lines five and six, the first sentence of the comment asking whether a later cluster can match the first.",
+        "path": "README.md",
+        "prior_credit": "Jwalin Bhatt posed the question and separately noted a prediction from the prime tuples conjecture. The conditional result was formalized by marcusbuffett.",
+        "revision": "f1311f6718caf78912a306dd32e09df1b2e4677f",
+        "sha256": "57eb77b5aa1b8849e791cfc5e3571ab44d7d26f1adb3f6f4e044d8634ccd0c7b"
+      },
+      "state": "ready",
+      "target_digest": "ac209c7b205e85f237d7ab1d3af21ad6e927fa6eddaed0c9c0f68f90d52b2053"
     }
   }
 }
