@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index zero is the prime 2, not an index for the second prime.",
+      "clause": "primes",
+      "conclusion": "Each value is the prime at exactly that index in increasing order.",
+      "definitions": "The infinite set of prime naturals is enumerated by Nat.nth with zero as the first index.",
+      "dependencies": "Mathlib Nat.nth of an infinite predicate gives strict monotonicity and membership.",
+      "hypotheses": "Euclid's theorem makes Nat.nth meaningful for all natural indices.",
+      "nonvacuity": "The first three values are 2, 3 and 5, and the enumeration is total.",
+      "quantifiers": "The index variable ranges over natural numbers in ordinary increasing prime order.",
+      "scope_and_credit": "This is the prime ordering used by Bhatt on lines five and six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton can be a valid cluster, whereas length zero cannot.",
+      "clause": "nonempty",
+      "conclusion": "Every witness contains at least the prime at its starting index.",
+      "definitions": "The nonempty clause means at least one included prime.",
+      "dependencies": "This condition uses natural order and protects the subtraction in the endpoint.",
+      "hypotheses": "Strict positivity is imposed before computing the right endpoint.",
+      "nonvacuity": "The fifth cluster at gap eight consists of the single prime 211.",
+      "quantifiers": "The length n is a natural within each cluster predicate.",
+      "scope_and_credit": "The source uses nonempty maximal blocks of primes throughout.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With limit eight the gap from 139 to 149 qualifies because it is ten.",
+      "clause": "left",
+      "conclusion": "The block cannot be extended one prime to the left.",
+      "definitions": "A zero index means the first prime, while a positive index has predecessor i minus one.",
+      "dependencies": "Strictly increasing Nat.nth ensures this predecessor is the immediately previous prime.",
+      "hypotheses": "At a positive start the previous gap must strictly exceed the limit.",
+      "nonvacuity": "The second block begins at 127 after 113, which differs by fourteen.",
+      "quantifiers": "The left boundary applies at each start index i of a proposed block.",
+      "scope_and_credit": "The left guard is part of the maximal-block rule stated by Bhatt.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n equal to one there are no internal pairs, while for n equal to two there is one.",
+      "clause": "gaps",
+      "conclusion": "Every internal gap is at most d, including equality.",
+      "definitions": "Offsets i plus j and i plus j plus one select adjacent prime indices.",
+      "dependencies": "The shifted indexing uses only ordinary natural addition and the increasing enumeration.",
+      "hypotheses": "Only consecutive pairs lying wholly inside the proposed block are checked.",
+      "nonvacuity": "The difference between 173 and 179 is six and remains internal at gap eight.",
+      "quantifiers": "All natural offsets j with j plus one less than n are tested.",
+      "scope_and_credit": "This formalizes the consecutive-gap condition in line five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to one this compares the first prime of the block with the next prime.",
+      "clause": "right",
+      "conclusion": "The finite block cannot be extended one prime to the right.",
+      "definitions": "With positive n the indices i plus n minus one and i plus n are adjacent.",
+      "dependencies": "The factorial gap proof independently shows there is a later cut beyond every starting index.",
+      "hypotheses": "The first omitted prime must differ by strictly more than d.",
+      "nonvacuity": "The first gap-eight block ends at 113 because the next prime is 127.",
+      "quantifiers": "The test compares the uniquely specified final index and its successor.",
+      "scope_and_credit": "Right maximality is required by the source's definition of a cluster.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An existential witness may have exactly thirty primes or more than thirty.",
+      "clause": "exists",
+      "conclusion": "One qualifying later block suffices to answer the original question affirmatively.",
+      "definitions": "The pair determines a single finite contiguous run in the prime ordering.",
+      "dependencies": "Natural quantification and the prime enumeration express the entire candidate space.",
+      "hypotheses": "Both witnesses must satisfy the entire cluster predicate together.",
+      "nonvacuity": "The definition describes real blocks, as the verified first two blocks illustrate.",
+      "quantifiers": "There is one pair of natural witnesses, the start index i and block length n.",
+      "scope_and_credit": "Bhatt asks existence, so there is no claim of a maximum or of infinitely many examples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first block is excluded even though it reaches the threshold exactly.",
+      "clause": "later",
+      "conclusion": "The initial thirty-prime block cannot by itself certify the target.",
+      "definitions": "Index zero starts the first prime cluster, so every positive valid start is later.",
+      "dependencies": "This uses zero-based Lean indexing and the separate left maximality clause.",
+      "hypotheses": "A positive index inside the first block still fails the required left cut.",
+      "nonvacuity": "The start at 127 has index thirty and satisfies this condition.",
+      "quantifiers": "The positive-start condition applies to the existential natural start index.",
+      "scope_and_credit": "The source says later cluster, independently of how cluster numbers are stored in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ten-unit gap from 139 to 149 splits the run at eight and joins it at ten.",
+      "clause": "limit",
+      "conclusion": "Only the maximal blocks formed at the gap threshold eight qualify.",
+      "definitions": "The same limit enters both boundary tests and every internal pair test.",
+      "dependencies": "The comparison with the earlier gap-ten topic depends on this one fixed numerical parameter.",
+      "hypotheses": "The internal tests are weak inequalities and the external tests are strict.",
+      "nonvacuity": "The second and third blocks in the actual table differ because that ten-unit gap is a cut.",
+      "quantifiers": "The parameter d is fixed at eight inside the existential claim.",
+      "scope_and_credit": "This is the limit in Bhatt's A399819, distinct from the related gap-ten entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A length of twenty-nine fails and a length of exactly thirty passes this test.",
+      "clause": "threshold",
+      "conclusion": "A later block with thirty members qualifies, as would any larger one.",
+      "definitions": "The inclusive condition 30 ≤ n compares the number of members with thirty.",
+      "dependencies": "No Hardy-Littlewood hypothesis enters the frozen target or its threshold.",
+      "hypotheses": "The threshold applies after the later and maximality constraints are imposed.",
+      "nonvacuity": "The known thirty-member first block confirms the inclusive numerical threshold is substantive.",
+      "quantifiers": "The candidate length n, not the spread of its prime values, is bounded below.",
+      "scope_and_credit": "Bhatt poses the unconditional thirty-member question separately from the conditional prediction of thirty-one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f99f63f37d9ab0a40fe8a0c8672739fe85682f2e380e48125f0b0969633f9838",
+  "repository": "lean4human/L4H-20261226-065149-A9D5-BhattEightLaterClusterThirty",
+  "reviewer_operation": "site-review-y8MbBwC2LRr4MVRM02V4JGufPT7gvh1ditRdeJl8xIw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The total increasing prime enumeration and the positive length, left cut, internal gap and right cut clauses characterize exactly a finite maximal block. The verified factorial-gap argument independently excludes a never-ending maximal block. The witness quantifiers range over all possible later starts, fix gap limit eight, and demand at least thirty primes. The separate Hardy-Littlewood conditional appears in the inventory but nowhere among the hypotheses of this declaration.",
+  "source_digest": "57eb77b5aa1b8849e791cfc5e3571ab44d7d26f1adb3f6f4e044d8634ccd0c7b",
+  "target_id": "proposition"
+}
